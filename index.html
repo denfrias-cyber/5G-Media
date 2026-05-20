@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>5G NP Startup Network™ — From Bedside Nurse to Business Owner</title>
+<meta name="description" content="Startup guidance for nurses and nurse practitioners launching California practices, MedSpas, telehealth clinics, mobile wound care, and concierge nursing businesses." />
+<style>
+  :root {
+    --navy: #0b2545;
+    --teal: #13856b;
+    --teal-dark: #0f6b56;
+    --gold: #c8a951;
+    --bg: #f6f8fa;
+    --text: #1a2433;
+    --muted: #5b6776;
+    --card: #ffffff;
+    --border: #e3e8ee;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Nav */
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: saturate(180%) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 1.05rem;
+  }
+  .brand-mark {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--navy), var(--teal));
+    color: #fff;
+    display: grid; place-items: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+  }
+  nav ul {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; gap: 26px;
+  }
+  nav a {
+    color: var(--navy);
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .nav-cta {
+    background: var(--teal);
+    color: #fff !important;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .nav-cta:hover { background: var(--teal-dark); text-decoration: none; }
+  .hamburger { display: none; }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(19,133,107,0.15), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(11,37,69,0.12), transparent 60%),
+      linear-gradient(180deg, #fff, var(--bg));
+    padding: 80px 24px 70px;
+  }
+  .hero-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .eyebrow {
+    color: var(--teal);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    margin: 0 0 18px;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+  }
+  .lede {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin-bottom: 30px;
+    max-width: 560px;
+  }
+  .cta-row {
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: #fff !important;
+    box-shadow: 0 6px 16px rgba(19,133,107,0.3);
+  }
+  .btn-primary:hover { background: var(--teal-dark); text-decoration: none; transform: translateY(-1px); }
+  .btn-secondary {
+    background: #fff;
+    color: var(--navy) !important;
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--navy); text-decoration: none; }
+
+  .hero-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 40px rgba(11,37,69,0.08);
+  }
+  .hero-card h3 {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: 1.15rem;
+  }
+  .hero-card p { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 18px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+  }
+  .stat .num {
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: var(--teal);
+  }
+  .stat .lbl {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* Sections */
+  section { padding: 80px 24px; }
+  .container { max-width: 1140px; margin: 0 auto; }
+  .section-head {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .section-head h2 {
+    color: var(--navy);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin: 0 0 12px;
+    letter-spacing: -0.3px;
+  }
+  .section-head p {
+    color: var(--muted);
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+  }
+
+  /* Services grid */
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .service {
+    background: var(--card);
+    padding: 26px 24px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .service:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(11,37,69,0.08);
+    border-color: rgba(19,133,107,0.3);
+  }
+  .service-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(19,133,107,0.15), rgba(11,37,69,0.1));
+    color: var(--teal);
+    display: grid; place-items: center;
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+  }
+  .service h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: var(--navy);
+  }
+  .service p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+
+  /* Who we help */
+  .who { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 36px;
+  }
+  .who-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 14px;
+    text-align: center;
+  }
+  .who-card .role {
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+  }
+  .who-card .full {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Gallery */
+  .gallery {
+    background: linear-gradient(180deg, #fff, var(--bg));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 180px;
+    gap: 14px;
+    margin-top: 40px;
+  }
+  .gphoto {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #d8e0e8;
+    box-shadow: 0 6px 16px rgba(11,37,69,0.08);
+  }
+  .gphoto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+    display: block;
+  }
+  .gphoto:hover img { transform: scale(1.05); }
+  .gphoto .caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 16px 18px;
+    background: linear-gradient(180deg, transparent, rgba(11,37,69,0.85));
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .g1 { grid-column: span 6; grid-row: span 2; }
+  .g2 { grid-column: span 3; grid-row: span 1; }
+  .g3 { grid-column: span 3; grid-row: span 1; }
+  .g4 { grid-column: span 3; grid-row: span 1; }
+  .g5 { grid-column: span 3; grid-row: span 1; }
+  .g6 { grid-column: span 4; grid-row: span 1; }
+  .g7 { grid-column: span 4; grid-row: span 1; }
+  .g8 { grid-column: span 4; grid-row: span 1; }
+  @media (max-width: 900px) {
+    .gallery-grid { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 160px; }
+    .g1 { grid-column: span 6; grid-row: span 2; }
+    .g2, .g3, .g4, .g5 { grid-column: span 3; grid-row: span 1; }
+    .g6, .g7, .g8 { grid-column: span 6; grid-row: span 1; }
+  }
+  @media (max-width: 560px) {
+    .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 200px; }
+    .g1, .g2, .g3, .g4, .g5, .g6, .g7, .g8 { grid-column: span 1; grid-row: span 1; }
+  }
+
+  /* Process */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 40px;
+  }
+  .step {
+    position: relative;
+    padding: 26px 22px;
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .step-num {
+    position: absolute;
+    top: -16px; left: 22px;
+    width: 36px; height: 36px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+  .step h4 {
+    margin: 8px 0 8px;
+    color: var(--navy);
+    font-size: 1.05rem;
+  }
+  .step p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  /* CTA banner */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--navy), var(--teal));
+    color: #fff;
+    text-align: center;
+    padding: 70px 24px;
+  }
+  .cta-banner h2 {
+    color: #fff;
+    margin: 0 0 14px;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+  }
+  .cta-banner p {
+    max-width: 620px;
+    margin: 0 auto 28px;
+    font-size: 1.1rem;
+    opacity: 0.92;
+  }
+  .cta-banner .btn-primary {
+    background: var(--gold);
+    color: var(--navy) !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+  .cta-banner .btn-primary:hover { background: #b89740; }
+  .cta-banner .btn-secondary {
+    background: transparent;
+    color: #fff !important;
+    border-color: rgba(255,255,255,0.5);
+  }
+  .cta-banner .btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+  /* Contact */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+  }
+  .contact-info p { margin: 0 0 16px; }
+  .contact-info .label {
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .contact-info .value {
+    font-size: 1.05rem;
+    color: var(--navy);
+    font-weight: 600;
+  }
+  form {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+  }
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(19,133,107,0.15);
+  }
+  .field textarea { resize: vertical; min-height: 110px; }
+  form button {
+    width: 100%;
+    padding: 13px;
+    background: var(--teal);
+    color: #fff;
+    border: 0;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+  form button:hover { background: var(--teal-dark); }
+
+  /* Footer */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.85);
+    padding: 50px 24px 30px;
+  }
+  .foot-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+  }
+  footer h4 {
+    color: #fff;
+    margin: 0 0 12px;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  footer ul { list-style: none; padding: 0; margin: 0; }
+  footer ul li { margin-bottom: 8px; font-size: 0.92rem; }
+  footer a { color: rgba(255,255,255,0.85); }
+  footer a:hover { color: var(--gold); text-decoration: none; }
+  .tagline {
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1.05rem;
+    margin: 12px 0 0;
+  }
+  .legal {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin-top: 36px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* Chat widget */
+  .chat-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--navy));
+    color: #fff;
+    border: 0;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(11,37,69,0.3);
+    display: grid; place-items: center;
+    z-index: 100;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .chat-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(11,37,69,0.35); }
+  .chat-fab svg { width: 28px; height: 28px; }
+  .chat-badge {
+    position: absolute;
+    top: -4px; right: -4px;
+    background: var(--gold);
+    color: var(--navy);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: grid; place-items: center;
+    border: 2px solid #fff;
+  }
+  .chat-panel {
+    position: fixed;
+    bottom: 100px;
+    right: 24px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(11,37,69,0.25);
+    border: 1px solid var(--border);
+    z-index: 100;
+    overflow: hidden;
+    transform: translateY(20px) scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s ease;
+  }
+  .chat-panel.open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .chat-head {
+    background: linear-gradient(135deg, var(--navy), var(--teal));
+    color: #fff;
+    padding: 18px 20px;
+  }
+  .chat-head h4 { margin: 0 0 4px; font-size: 1.05rem; }
+  .chat-head p { margin: 0; font-size: 0.85rem; opacity: 0.9; }
+  .chat-body { padding: 18px 20px; }
+  .chat-msg {
+    background: var(--bg);
+    padding: 12px 14px;
+    border-radius: 12px;
+    border-top-left-radius: 4px;
+    font-size: 0.92rem;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .chat-options { display: flex; flex-direction: column; gap: 8px; }
+  .chat-opt {
+    text-align: left;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--navy);
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s ease;
+    font-family: inherit;
+  }
+  .chat-opt:hover {
+    border-color: var(--teal);
+    background: rgba(19,133,107,0.06);
+    color: var(--teal);
+  }
+  .chat-foot {
+    padding: 10px 20px 14px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 560px) {
+    .chat-fab { bottom: 16px; right: 16px; width: 54px; height: 54px; }
+    .chat-panel { bottom: 84px; right: 16px; }
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .services { grid-template-columns: repeat(2, 1fr); }
+    .who-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; }
+    .foot-inner { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
+  @media (max-width: 560px) {
+    section { padding: 60px 20px; }
+    .hero { padding: 50px 20px; }
+    .services { grid-template-columns: 1fr; }
+    .who-grid { grid-template-columns: 1fr 1fr; }
+    .process-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">5G</span>
+      <span>NP Startup Network<sup style="font-size:0.6em;">™</sup></span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#who">Who We Help</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact" class="nav-cta">Get Started</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">For California Nurses &amp; Nurse Practitioners</div>
+        <h1>Launch your nursing practice — legally, efficiently, professionally.</h1>
+        <p class="lede">
+          Thinking about starting your own practice, MedSpa, telehealth clinic, mobile wound-care business, or concierge nursing company in California? We help nurses and NPs turn clinical expertise into a fully compliant business.
+        </p>
+        <div class="cta-row">
+          <a href="#contact" class="btn btn-primary">Start Your Practice</a>
+          <a href="#services" class="btn btn-secondary">View Services</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Built for the nurse entrepreneur</h3>
+        <p>Step-by-step startup guidance — from entity formation through compliance, credentialing, and launch.</p>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="num">AB 890</div>
+            <div class="lbl">103 / 104 NP pathways</div>
+          </div>
+          <div class="stat">
+            <div class="num">CA Pro</div>
+            <div class="lbl">Corporation setup</div>
+          </div>
+          <div class="stat">
+            <div class="num">MSO</div>
+            <div class="lbl">MedSpa structures</div>
+          </div>
+          <div class="stat">
+            <div class="num">S-Corp</div>
+            <div class="lbl">Tax-efficient guidance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>Startup guidance, end-to-end</h2>
+        <p>Everything you need to move from "I want to start something" to a fully operating, compliant California business.</p>
+      </div>
+      <div class="services">
+        <div class="service">
+          <div class="service-icon">⚖️</div>
+          <h3>California Professional Corporation</h3>
+          <p>Full setup of your CA Professional Corporation — the foundation every nurse-owned practice needs.</p>
+        </div>
+        <div class="service">
+          <div class="service-icon">📊</div>
+          <h3>S-Corp Guidance</h3>
+          <p>Tax-efficient S-Corp election guidance to help you keep more of what you earn as your practice scales.</p>
+        </div>
+        <div class="service">
+          <div class="service-icon">📝</div>
+          <h3>DBA Filings</h3>
+          <p>Fictitious Business Name filings so you can operate confidently under your brand.</p>
+        </div>
+        <div class="service">
+          <div class="service-icon">🩺</div>
+          <h3>AB 890 / 103 / 104 NP Pathways</h3>
+          <p>Clear, current guidance for NPs navigating California's independent-practice authority pathways.</p>
+        </div>
+        <div class="service">
+          <div class="service-icon">💆</div>
+          <h3>MedSpa MSO Structures</h3>
+          <p>Properly structured Management Services Organization frameworks for compliant MedSpa ownership.</p>
+        </div>
+        <div class="service">
+          <div class="service-icon">💻</div>
+          <h3>Telehealth Startups</h3>
+          <p>Stand up a telehealth practice the right way — entity, tech stack, compliance, and intake workflows.</p>
+        </div>
+        <div class="service">
+          <div class="service-icon">🚐</div>
+          <h3>Mobile Practice Systems</h3>
+          <p>Operational systems for mobile wound-care, IV therapy, aesthetics, and other in-home nursing models.</p>
+        </div>
+        <div class="service">
+          <div class="service-icon">🏢</div>
+          <h3>Virtual Business Address Referrals</h3>
+          <p>Trusted virtual mailbox and business address partners — privacy, compliance, and a professional front door.</p>
+        </div>
+        <div class="service">
+          <div class="service-icon">🛡️</div>
+          <h3>Insurance &amp; Credentialing Referrals</h3>
+          <p>Vetted referrals for malpractice, business insurance, and payer credentialing partners.</p>
+        </div>
+        <div class="service">
+          <div class="service-icon">✅</div>
+          <h3>Compliance Guidance &amp; Templates</h3>
+          <p>HIPAA, scope-of-practice, consents, and operational templates so you launch on solid ground.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="who" class="who">
+    <div class="container">
+      <div class="section-head">
+        <h2>Who we help</h2>
+        <p>Whether you are clinical, advanced practice, or already entrepreneurial — we meet you where you are.</p>
+      </div>
+      <div class="who-grid">
+        <div class="who-card"><div class="role">RN</div><div class="full">Registered Nurse</div></div>
+        <div class="who-card"><div class="role">NP</div><div class="full">Nurse Practitioner</div></div>
+        <div class="who-card"><div class="role">APRN</div><div class="full">Advanced Practice RN</div></div>
+        <div class="who-card"><div class="role">PMHNP</div><div class="full">Psychiatric Mental Health NP</div></div>
+        <div class="who-card"><div class="role">Founder</div><div class="full">Entrepreneur Nurse</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <div class="container">
+      <div class="section-head">
+        <h2>Nurses &amp; Doctors in Practice</h2>
+        <p>The work you trained for — delivered through a business you own. Here's the kind of patient care our clients build their practices around.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gphoto g1">
+          <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1200&q=70" alt="Nurse and doctor reviewing a patient chart together" loading="lazy" />
+          <figcaption class="caption">Collaborative bedside care</figcaption>
+        </figure>
+        <figure class="gphoto g2">
+          <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=800&q=70" alt="Nurse caring for an elderly patient" loading="lazy" />
+          <figcaption class="caption">Compassionate care</figcaption>
+        </figure>
+        <figure class="gphoto g3">
+          <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?auto=format&fit=crop&w=800&q=70" alt="Healthcare team in clinical setting" loading="lazy" />
+          <figcaption class="caption">Clinical teamwork</figcaption>
+        </figure>
+        <figure class="gphoto g4">
+          <img src="https://images.unsplash.com/photo-1638202993928-7267aad84c31?auto=format&fit=crop&w=800&q=70" alt="Nurse practitioner with patient" loading="lazy" />
+          <figcaption class="caption">NP-led practice</figcaption>
+        </figure>
+        <figure class="gphoto g5">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=70" alt="Doctor and nurse consulting" loading="lazy" />
+          <figcaption class="caption">Consultation</figcaption>
+        </figure>
+        <figure class="gphoto g6">
+          <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=70" alt="Medical professionals at work" loading="lazy" />
+          <figcaption class="caption">Telehealth &amp; mobile care</figcaption>
+        </figure>
+        <figure class="gphoto g7">
+          <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=900&q=70" alt="Nurse with stethoscope" loading="lazy" />
+          <figcaption class="caption">Hands-on care</figcaption>
+        </figure>
+        <figure class="gphoto g8">
+          <img src="https://images.unsplash.com/photo-1584516150909-c43483ee7932?auto=format&fit=crop&w=900&q=70" alt="Doctor and nurse with patient" loading="lazy" />
+          <figcaption class="caption">Patient-first practice</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <h2>A clear path to launch</h2>
+        <p>We guide your startup journey step-by-step, so nothing critical gets missed.</p>
+      </div>
+      <div class="process-grid">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Discovery</h4>
+          <p>Tell us about your vision, clinical scope, and goals. We map the right entity and structure for you.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Formation</h4>
+          <p>Professional Corp, DBAs, S-Corp election, EINs — handled in the right order, at the right time.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Compliance</h4>
+          <p>NP pathway docs, MSO structuring where applicable, HIPAA, consents, and operational templates.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h4>Launch</h4>
+          <p>Insurance, credentialing referrals, address &amp; banking setup — ready to see your first patient.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container">
+      <h2>From Bedside Nurse to Business Owner.</h2>
+      <p>You bring the clinical expertise. We bring the startup playbook. Let's build your practice the right way.</p>
+      <div class="cta-row" style="justify-content:center;">
+        <a href="#contact" class="btn btn-primary">Book a Discovery Call</a>
+        <a href="mailto:info@5gnpstartup.com" class="btn btn-secondary">Email Us</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2>Get started</h2>
+        <p>Tell us a little about what you want to build. We'll be in touch with next steps.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>
+            <span class="label">Email</span>
+            <span class="value"><a href="mailto:info@5gnpstartup.com">info@5gnpstartup.com</a></span>
+          </p>
+          <p>
+            <span class="label">Website</span>
+            <span class="value"><a href="https://5gnpstartup.com" target="_blank" rel="noopener">5gnpstartup.com</a></span>
+          </p>
+          <p>
+            <span class="label">Service Area</span>
+            <span class="value">California — Statewide</span>
+          </p>
+          <div style="margin-top:30px; padding:18px 20px; background:#fff8e6; border:1px solid #f0d97a; border-left:4px solid var(--gold); border-radius:10px; color:var(--text); font-size:0.9rem; line-height:1.55;">
+            <strong style="display:block; color:var(--navy); margin-bottom:6px; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.8px;">Disclaimer</strong>
+            Business formation is not prepared by a CPA firm or a licensed professional with the IRS. Please consult the Secretary of State for more information. We are not a law firm or legal practitioners — we are an advocacy group for startups. 5G NP Startup Network™ is a startup and is represented by California-licensed Nurse Practitioners and Medical Professionals.
+          </div>
+        </div>
+        <form onsubmit="handleSubmit(event)">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required />
+          </div>
+          <div class="field">
+            <label for="role">Your Role</label>
+            <select id="role" name="role" required>
+              <option value="">Select…</option>
+              <option>RN</option>
+              <option>NP</option>
+              <option>APRN</option>
+              <option>PMHNP</option>
+              <option>Entrepreneur / Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="interest">What are you starting?</label>
+            <select id="interest" name="interest" required>
+              <option value="">Select…</option>
+              <option>Private Practice</option>
+              <option>MedSpa</option>
+              <option>Telehealth Clinic</option>
+              <option>Mobile Wound Care</option>
+              <option>Concierge Nursing</option>
+              <option>Other / Not Sure Yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Tell us about your goals</label>
+            <textarea id="message" name="message" placeholder="A few sentences about your vision, timeline, and any questions."></textarea>
+          </div>
+          <button type="submit">Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <div class="brand" style="color:#fff;">
+        <span class="brand-mark">5G</span>
+        <span>NP Startup Network<sup style="font-size:0.6em;">™</sup></span>
+      </div>
+      <p class="tagline">"From Bedside Nurse to Business Owner."</p>
+      <p style="margin-top:16px; font-size:0.9rem; color:rgba(255,255,255,0.7);">
+        Helping California nurses and NPs launch legally, efficiently, and professionally.
+      </p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#who">Who We Help</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Get Started</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:info@5gnpstartup.com">info@5gnpstartup.com</a></li>
+        <li><a href="https://5gnpstartup.com" target="_blank" rel="noopener">5gnpstartup.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <p style="max-width:900px; margin:0 auto 14px; font-size:0.8rem; line-height:1.55; color:rgba(255,255,255,0.7);">
+      <strong style="color:var(--gold);">Disclaimer:</strong> Business formation is not prepared by a CPA firm or a licensed professional with the IRS. Consult the Secretary of State for more information. We are not a law firm or legal practitioners — we are an advocacy group for startups. 5G NP Startup Network™ is represented by California-licensed Nurse Practitioners and Medical Professionals.
+    </p>
+    © <span id="yr"></span> 5G NP Startup Network™ &nbsp;•&nbsp; Powered by JD Accounting LLC &amp; 5G Media Group LLC
+  </div>
+</footer>
+
+<button class="chat-fab" id="chatFab" aria-label="Open chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+  </svg>
+  <span class="chat-badge" id="chatBadge">1</span>
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat">
+  <div class="chat-head">
+    <h4>Hi, we're here to help 👋</h4>
+    <p>Typical reply within a few hours.</p>
+  </div>
+  <div class="chat-body">
+    <div class="chat-msg">
+      Thinking about launching a practice, MedSpa, or telehealth clinic? Pick an option below and we'll get you connected.
+    </div>
+    <div class="chat-options">
+      <button class="chat-opt" onclick="location.href='#contact'; toggleChat(false);">📋 Start with the inquiry form</button>
+      <button class="chat-opt" onclick="location.href='mailto:info@5gnpstartup.com?subject=Chat%20from%205gnpstartup.com'">✉️ Email info@5gnpstartup.com</button>
+      <button class="chat-opt" onclick="location.href='sms:?&body=Hi%205G%20NP%20Startup%20Network%20-%20I%27d%20like%20to%20learn%20more.'">💬 Send a text message</button>
+      <button class="chat-opt" onclick="location.href='#services'; toggleChat(false);">🔎 Browse services</button>
+    </div>
+  </div>
+  <div class="chat-foot">
+    Powered by 5G NP Startup Network™
+  </div>
+</div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const chatFab = document.getElementById('chatFab');
+  const chatPanel = document.getElementById('chatPanel');
+  const chatBadge = document.getElementById('chatBadge');
+  function toggleChat(force) {
+    const open = force !== undefined ? force : !chatPanel.classList.contains('open');
+    chatPanel.classList.toggle('open', open);
+    if (open && chatBadge) chatBadge.style.display = 'none';
+  }
+  chatFab.addEventListener('click', () => toggleChat());
+  document.addEventListener('click', (e) => {
+    if (!chatPanel.contains(e.target) && !chatFab.contains(e.target)) toggleChat(false);
+  });
+  function handleSubmit(e) {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    const body = encodeURIComponent(
+      `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nRole: ${data.get('role')}\nInterest: ${data.get('interest')}\n\n${data.get('message') || ''}`
+    );
+    window.location.href = `mailto:info@5gnpstartup.com?subject=${encodeURIComponent('New Inquiry from 5gnpstartup.com')}&body=${body}`;
+  }
+</script>
+</body>
+</html>
